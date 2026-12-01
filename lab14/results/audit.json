@@ -1,0 +1,285 @@
+{
+  "audit_version": "1.0",
+  "catalog_control": {
+    "admitted_pairs": 190,
+    "authentic_rights_verified": false,
+    "fixture_only": true,
+    "rejected": {
+      "PAIR001_01": {
+        "error": "record_not_found",
+        "http_status": 404
+      },
+      "PAIR001_02": {
+        "error": "record_not_found",
+        "http_status": 404
+      }
+    },
+    "routes_checked": [
+      "inspect",
+      "card",
+      "image"
+    ]
+  },
+  "constructed_limitation": {
+    "candidate_sha256": "3e39ffe35e744011f17744379a4e32419949ed4828becb07f9acf669338efedf",
+    "case_id": "D14_text_erasure",
+    "construction": {
+      "fill_rgb": [
+        244,
+        242,
+        232
+      ],
+      "rectangle_inclusive": [
+        122,
+        142,
+        135,
+        153
+      ]
+    },
+    "entry_point": "lab11.inspect.InspectionService (same detector as lab13)",
+    "expected_by_construction": "suspected_distortion: the printed value 50 was erased",
+    "included_in_lab09_metrics": false,
+    "independent_test_case": false,
+    "original_sha256": "032d5dd6ef88482af848987160361f8b2f165ae81aabc3043ba44a8578297f91",
+    "output": {
+      "assessment": "passed",
+      "dataset_version": "1.0",
+      "fallback_reason": null,
+      "human_decision_required": true,
+      "input": {
+        "candidate_box": [
+          61,
+          54,
+          163,
+          242
+        ],
+        "candidate_size": [
+          224,
+          288
+        ],
+        "original_box": [
+          61,
+          54,
+          163,
+          242
+        ],
+        "original_size": [
+          224,
+          288
+        ]
+      },
+      "message": "Оценка ниже порога. Дизайнер принимает решение о кадре.",
+      "mode": "baseline",
+      "model_version": "ssim_1.0",
+      "score": 0.010299503616,
+      "status": "ok",
+      "threshold": 0.017705861976
+    },
+    "source_pair_id": "PAIR001_01"
+  },
+  "controls": {
+    "correction": {
+      "action": "correct",
+      "actor": "designer_demo",
+      "created_at": "<actual UTC event time>",
+      "dataset_updated": false,
+      "defect_type": "none",
+      "event_id": "E14_correct",
+      "inspection_id": "I_418c7bb927053c980bb484ac",
+      "knowledge_version": "1.0",
+      "model_updated": false,
+      "note": "Synthetic dimming, package unchanged",
+      "proposed_label": 0,
+      "record_id": "PAIR019_04",
+      "review_status": "awaiting_expert",
+      "status": "pending_review"
+    },
+    "fallback": {
+      "assessment": "manual_review",
+      "machine_result": null,
+      "release_allowed": false,
+      "status": "fallback"
+    },
+    "image_integrity_fixture": {
+      "error": "image_integrity_failed",
+      "http_status": 503
+    },
+    "invalid_context": "context_requires_four_booleans",
+    "loopback_only": true,
+    "manual_gate": {
+      "accept_error": "expert_review_required",
+      "assessment": "manual_review",
+      "reasons": [
+        "label_visibility_not_confirmed"
+      ]
+    },
+    "oversized_http_body": "body_too_large"
+  },
+  "metrics_reproduced": {
+    "test": {
+      "cases": 48,
+      "f1": 0.857143,
+      "fn": 0,
+      "fp": 8,
+      "positive_cases": 24,
+      "precision": 0.75,
+      "recall": 1.0,
+      "specificity": 0.666667,
+      "threshold": 0.017705861976,
+      "tn": 16,
+      "tp": 24
+    },
+    "train": {
+      "cases": 96,
+      "f1": 0.864865,
+      "fn": 0,
+      "fp": 15,
+      "positive_cases": 48,
+      "precision": 0.761905,
+      "recall": 1.0,
+      "specificity": 0.6875,
+      "threshold": 0.017705861976,
+      "tn": 33,
+      "tp": 48
+    },
+    "validation": {
+      "cases": 48,
+      "f1": 0.872727,
+      "fn": 0,
+      "fp": 7,
+      "positive_cases": 24,
+      "precision": 0.774194,
+      "recall": 1.0,
+      "specificity": 0.708333,
+      "threshold": 0.017705861976,
+      "tn": 17,
+      "tp": 24
+    }
+  },
+  "observed_false_alarm": {
+    "defect_type": "none",
+    "family_id": "F10",
+    "label": 0,
+    "pair_id": "PAIR019_04",
+    "product_id": "COSM019",
+    "score": 0.045095841432,
+    "split": "test",
+    "variation": "lighting_down"
+  },
+  "protected_files_unchanged": true,
+  "protected_sha256": {
+    "lab04/data/manifest.json": "9ba5304fa055fd8547ad309fb0efde1c861b5cdce1de767acef9417f4a7cb661",
+    "lab04/generate.py": "1862534c1fa9a08585db763bebae5c3c61a225e02cc259d48cb394ba29650f16",
+    "lab04/requirements.txt": "c9bc85d9e999aad395017250b0e584ea2b5c3819e9605f50bfbefe4544a213c2",
+    "lab06/data/prepared.json": "cbefcebcb2d1ce66bee9ce313889e8ccda4ba426e4a568e6c71e0c728f46122d",
+    "lab06/prepare.py": "a0991388f9ab56585cfd02587d01b2d3e32f9647c1c3d341b9efeb7013f5f243",
+    "lab07/baseline.py": "118417d51efbcd3f2207ba100503f8d8c20782f0cacc061c680e7effb7a81eda",
+    "lab09/config.json": "0a444facb64cef9dc112eee00033417288b628b277a319c022970962a09ab871",
+    "lab09/experiment.py": "ca7190ece6865278674a7aef70070032bb0feb3d0591c5b0095bf498b8359a1c",
+    "lab09/results/decision.json": "aa405a329c03742d4fed5da7f654b5a5e67ca8dc2a7a47cee5eacab201f1fa45",
+    "lab09/results/scores.csv": "d8628893943ad19c3e913b93436adee1433f25ba595a14b6cb586dd5f1e272ab",
+    "lab09/results/summary.json": "a84a3df698c71911fbac938ca33e2baf12a21693bc3c5f3521e3a5cef7b2dce2",
+    "lab11/config.json": "72cb59c8a5f046e57ca41df6e159396217fcfaf40823341aacc189cf72b7eeba",
+    "lab11/inspect.py": "e1d33cb23c66380776184cc477ae22ae210456080bce074e6b4da619b30a0b3e",
+    "lab11/server.py": "81e744b93d695803b455705bd4a8c59809f26cb8a5fee18bdcc5f8f1cf181482",
+    "lab12/config.json": "a12a1539eb08ca49d5d6a17f341bebfc95412bfc88ecd33fd32f8e67b96b47f7",
+    "lab12/knowledge.json": "cc3e756c98ba478ec01d209dfd4e8729f79f85c7176a031d3c11616f4389317a",
+    "lab12/server.py": "64fbe57e0636cbfbd8d1f45e9cb5a4b036881bb629212e701b972098a29a1a8c",
+    "lab12/service.py": "4b528adb3d183b3c09680248508a413c6ca9df9726e3b16044d8a4d33e06ced0",
+    "lab13/record.py": "3ed8835d84ca0b9edfdf53004957dcc0141e0dc55a61b1fbb872d0bf750a3fd1",
+    "lab13/server.py": "e997bfd89729c8cd5bcf83d6813ff0f4b7acbc6786233a8b8038610b2dc9943e",
+    "lab13/service.py": "d1a3d84b28c9a875fe75265f85f403954fa57a535116ddfb78cbe5a31247cf1c"
+  },
+  "system": "Packaging alpha 1.0, lab13, ssim_1.0",
+  "test_segments": [
+    {
+      "cases": 6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 0,
+      "tn": 6,
+      "tp": 0,
+      "variation": "background_cool"
+    },
+    {
+      "cases": 6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 0,
+      "tn": 6,
+      "tp": 0,
+      "variation": "background_warm"
+    },
+    {
+      "cases": 6,
+      "error_rate": 1.0,
+      "errors": 6,
+      "fn": 0,
+      "fp": 6,
+      "positive_cases": 0,
+      "tn": 0,
+      "tp": 0,
+      "variation": "lighting_down"
+    },
+    {
+      "cases": 6,
+      "error_rate": 0.333333,
+      "errors": 2,
+      "fn": 0,
+      "fp": 2,
+      "positive_cases": 0,
+      "tn": 4,
+      "tp": 0,
+      "variation": "lighting_up"
+    },
+    {
+      "cases": 6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 6,
+      "tn": 0,
+      "tp": 6,
+      "variation": "logo_cool"
+    },
+    {
+      "cases": 6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 6,
+      "tn": 0,
+      "tp": 6,
+      "variation": "shape_up"
+    },
+    {
+      "cases": 6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 6,
+      "tn": 0,
+      "tp": 6,
+      "variation": "text_down"
+    },
+    {
+      "cases": 6,
+      "error_rate": 0.0,
+      "errors": 0,
+      "fn": 0,
+      "fp": 0,
+      "positive_cases": 6,
+      "tn": 0,
+      "tp": 6,
+      "variation": "text_warm"
+    }
+  ],
+  "threshold": 0.017705861976
+}
