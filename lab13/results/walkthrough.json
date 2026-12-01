@@ -1,0 +1,769 @@
+{
+  "recording_version": "1.0",
+  "recorded_at": "2026-12-01T13:30:39.675516+00:00",
+  "recording_kind": "automatic_real_http",
+  "duration_seconds": 30.141835,
+  "display_pause_seconds": 2.0,
+  "steps": [
+    {
+      "case": "Готовность API",
+      "profile": "normal",
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "expected": {
+        "http_status": 200,
+        "status": "ok"
+      },
+      "http_status": 200,
+      "output": {
+        "catalog_pairs": 192,
+        "dataset_version": "1.0",
+        "fallback": null,
+        "knowledge_version": "1.0",
+        "model_available": true,
+        "simulate_failure": false,
+        "status": "ok"
+      },
+      "elapsed_ms": 1.162
+    },
+    {
+      "case": "Источник и картинки пары",
+      "profile": "normal",
+      "method": "GET",
+      "path": "/pairs/PAIR001_01",
+      "input": null,
+      "expected": {
+        "http_status": 200,
+        "source": "controlled_synthetic"
+      },
+      "http_status": 200,
+      "output": {
+        "candidate_box": [
+          59,
+          53,
+          161,
+          241
+        ],
+        "candidate_url": "/pairs/PAIR001_01/candidate",
+        "instruction": "lab06/annotation_guideline.md",
+        "original_box": [
+          61,
+          54,
+          163,
+          242
+        ],
+        "original_url": "/pairs/PAIR001_01/original",
+        "record_id": "PAIR001_01",
+        "rights_status": "project_generated",
+        "source": "controlled_synthetic"
+      },
+      "elapsed_ms": 1.152
+    },
+    {
+      "case": "Оценка сохранённой упаковки",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/inspect",
+      "input": {
+        "record_id": "PAIR001_01",
+        "context": {
+          "same_product": true,
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true
+        }
+      },
+      "expected": {
+        "http_status": 200,
+        "assessment": "passed"
+      },
+      "http_status": 200,
+      "output": {
+        "applied_rules": [
+          "K1",
+          "K2",
+          "K3",
+          "K4"
+        ],
+        "assessment": "passed",
+        "context": {
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true,
+          "same_product": true
+        },
+        "dataset_updated": false,
+        "feedback": null,
+        "human_decision_required": true,
+        "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f",
+        "knowledge_version": "1.0",
+        "machine_result": {
+          "assessment": "passed",
+          "dataset_version": "1.0",
+          "fallback_reason": null,
+          "human_decision_required": true,
+          "input": {
+            "candidate_box": [
+              59,
+              53,
+              161,
+              241
+            ],
+            "candidate_size": [
+              224,
+              288
+            ],
+            "original_box": [
+              61,
+              54,
+              163,
+              242
+            ],
+            "original_size": [
+              224,
+              288
+            ]
+          },
+          "message": "Оценка ниже порога. Дизайнер принимает решение о кадре.",
+          "mode": "baseline",
+          "model_version": "ssim_1.0",
+          "score": 0.006003681329,
+          "status": "ok",
+          "threshold": 0.017705861976
+        },
+        "model_updated": false,
+        "provenance": {
+          "candidate": "lab04/data/images/PAIR001_01_candidate.png",
+          "candidate_sha256": "7c09811502c0a44809d728cfbea993a48f418c00cefa636012ab97c1c8ebd83e",
+          "instruction": "lab06/annotation_guideline.md",
+          "original": "lab04/data/images/COSM001_original.png",
+          "original_sha256": "032d5dd6ef88482af848987160361f8b2f165ae81aabc3043ba44a8578297f91",
+          "rights_status": "project_generated",
+          "source": "controlled_synthetic"
+        },
+        "reasons": [],
+        "record_id": "PAIR001_01",
+        "release_allowed": false,
+        "review_status": "awaiting_designer",
+        "status": "ok"
+      },
+      "elapsed_ms": 17.119
+    },
+    {
+      "case": "Дизайнер принимает кадр",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "event_id": "E13_accept",
+        "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f",
+        "actor": "designer_demo",
+        "action": "accept",
+        "note": "Сопоставлены надпись, логотип и форма. Кадр принят в учебном сценарии."
+      },
+      "expected": {
+        "http_status": 200,
+        "review_status": "designer_accepted"
+      },
+      "http_status": 200,
+      "output": {
+        "action": "accept",
+        "actor": "designer_demo",
+        "created_at": "2026-12-01T13:30:45.720071+00:00",
+        "dataset_updated": false,
+        "defect_type": null,
+        "event_id": "E13_accept",
+        "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f",
+        "knowledge_version": "1.0",
+        "model_updated": false,
+        "note": "Сопоставлены надпись, логотип и форма. Кадр принят в учебном сценарии.",
+        "proposed_label": null,
+        "record_id": "PAIR001_01",
+        "review_status": "designer_accepted",
+        "status": "recorded"
+      },
+      "elapsed_ms": 2.71
+    },
+    {
+      "case": "Подтверждение сохранения выбора",
+      "profile": "normal",
+      "method": "GET",
+      "path": "/inspections/I_37a73c2dd3fc80cb34b0ab3f",
+      "input": null,
+      "expected": {
+        "http_status": 200,
+        "release_allowed": true
+      },
+      "http_status": 200,
+      "output": {
+        "applied_rules": [
+          "K1",
+          "K2",
+          "K3",
+          "K4"
+        ],
+        "assessment": "passed",
+        "context": {
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true,
+          "same_product": true
+        },
+        "dataset_updated": false,
+        "feedback": {
+          "action": "accept",
+          "actor": "designer_demo",
+          "created_at": "2026-12-01T13:30:45.720071+00:00",
+          "dataset_updated": false,
+          "defect_type": null,
+          "event_id": "E13_accept",
+          "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f",
+          "knowledge_version": "1.0",
+          "model_updated": false,
+          "note": "Сопоставлены надпись, логотип и форма. Кадр принят в учебном сценарии.",
+          "proposed_label": null,
+          "record_id": "PAIR001_01",
+          "review_status": "designer_accepted",
+          "status": "recorded"
+        },
+        "human_decision_required": true,
+        "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f",
+        "knowledge_version": "1.0",
+        "machine_result": {
+          "assessment": "passed",
+          "dataset_version": "1.0",
+          "fallback_reason": null,
+          "human_decision_required": true,
+          "input": {
+            "candidate_box": [
+              59,
+              53,
+              161,
+              241
+            ],
+            "candidate_size": [
+              224,
+              288
+            ],
+            "original_box": [
+              61,
+              54,
+              163,
+              242
+            ],
+            "original_size": [
+              224,
+              288
+            ]
+          },
+          "message": "Оценка ниже порога. Дизайнер принимает решение о кадре.",
+          "mode": "baseline",
+          "model_version": "ssim_1.0",
+          "score": 0.006003681329,
+          "status": "ok",
+          "threshold": 0.017705861976
+        },
+        "model_updated": false,
+        "provenance": {
+          "candidate": "lab04/data/images/PAIR001_01_candidate.png",
+          "candidate_sha256": "7c09811502c0a44809d728cfbea993a48f418c00cefa636012ab97c1c8ebd83e",
+          "instruction": "lab06/annotation_guideline.md",
+          "original": "lab04/data/images/COSM001_original.png",
+          "original_sha256": "032d5dd6ef88482af848987160361f8b2f165ae81aabc3043ba44a8578297f91",
+          "rights_status": "project_generated",
+          "source": "controlled_synthetic"
+        },
+        "reasons": [],
+        "record_id": "PAIR001_01",
+        "release_allowed": true,
+        "review_status": "designer_accepted",
+        "status": "ok"
+      },
+      "elapsed_ms": 2.216
+    },
+    {
+      "case": "Ложная тревога при затемнении",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/inspect",
+      "input": {
+        "record_id": "PAIR019_04",
+        "context": {
+          "same_product": true,
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true
+        }
+      },
+      "expected": {
+        "http_status": 200,
+        "assessment": "suspected_distortion"
+      },
+      "http_status": 200,
+      "output": {
+        "applied_rules": [
+          "K1",
+          "K2",
+          "K3",
+          "K4"
+        ],
+        "assessment": "suspected_distortion",
+        "context": {
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true,
+          "same_product": true
+        },
+        "dataset_updated": false,
+        "feedback": null,
+        "human_decision_required": true,
+        "inspection_id": "I_418c7bb927053c980bb484ac",
+        "knowledge_version": "1.0",
+        "machine_result": {
+          "assessment": "suspected_distortion",
+          "dataset_version": "1.0",
+          "fallback_reason": null,
+          "human_decision_required": true,
+          "input": {
+            "candidate_box": [
+              63,
+              52,
+              165,
+              240
+            ],
+            "candidate_size": [
+              224,
+              288
+            ],
+            "original_box": [
+              61,
+              54,
+              163,
+              242
+            ],
+            "original_size": [
+              224,
+              288
+            ]
+          },
+          "message": "Требуется проверить упаковку, этикетку и форму товара.",
+          "mode": "baseline",
+          "model_version": "ssim_1.0",
+          "score": 0.045095841432,
+          "status": "ok",
+          "threshold": 0.017705861976
+        },
+        "model_updated": false,
+        "provenance": {
+          "candidate": "lab04/data/images/PAIR019_04_candidate.png",
+          "candidate_sha256": "acf3e27ce4067b9724537fcd0ac00875925bf83e2d343569476ca66692c757d3",
+          "instruction": "lab06/annotation_guideline.md",
+          "original": "lab04/data/images/COSM019_original.png",
+          "original_sha256": "23facf9569523f9573611bcddec547ad8b44c29bad0fed2a46a0cae30cfa46fb",
+          "rights_status": "project_generated",
+          "source": "controlled_synthetic"
+        },
+        "reasons": [],
+        "record_id": "PAIR019_04",
+        "release_allowed": false,
+        "review_status": "awaiting_designer",
+        "status": "ok"
+      },
+      "elapsed_ms": 6.832
+    },
+    {
+      "case": "Исправление отправлено ответственному",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "event_id": "E13_correct",
+        "inspection_id": "I_418c7bb927053c980bb484ac",
+        "actor": "designer_demo",
+        "action": "correct",
+        "proposed_label": 0,
+        "defect_type": "none",
+        "note": "Свет стал темнее. Надпись, логотип и форма сохранены."
+      },
+      "expected": {
+        "http_status": 200,
+        "status": "pending_review"
+      },
+      "http_status": 200,
+      "output": {
+        "action": "correct",
+        "actor": "designer_demo",
+        "created_at": "2026-12-01T13:30:51.740590+00:00",
+        "dataset_updated": false,
+        "defect_type": "none",
+        "event_id": "E13_correct",
+        "inspection_id": "I_418c7bb927053c980bb484ac",
+        "knowledge_version": "1.0",
+        "model_updated": false,
+        "note": "Свет стал темнее. Надпись, логотип и форма сохранены.",
+        "proposed_label": 0,
+        "record_id": "PAIR019_04",
+        "review_status": "awaiting_expert",
+        "status": "pending_review"
+      },
+      "elapsed_ms": 3.083
+    },
+    {
+      "case": "Видимость этикетки не подтверждена",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/inspect",
+      "input": {
+        "record_id": "PAIR002_01",
+        "context": {
+          "same_product": true,
+          "frontal_view": true,
+          "label_visible": false,
+          "regions_aligned": true
+        }
+      },
+      "expected": {
+        "http_status": 200,
+        "assessment": "manual_review"
+      },
+      "http_status": 200,
+      "output": {
+        "applied_rules": [
+          "K1",
+          "K2",
+          "K3",
+          "K4"
+        ],
+        "assessment": "manual_review",
+        "context": {
+          "frontal_view": true,
+          "label_visible": false,
+          "regions_aligned": true,
+          "same_product": true
+        },
+        "dataset_updated": false,
+        "feedback": null,
+        "human_decision_required": true,
+        "inspection_id": "I_20f7ece54a06191777040357",
+        "knowledge_version": "1.0",
+        "machine_result": null,
+        "model_updated": false,
+        "provenance": {
+          "candidate": "lab04/data/images/PAIR002_01_candidate.png",
+          "candidate_sha256": "5e77fe1e581d3cbfaaa7dd8c98c521d3143544ea58eee56eaa3113fc336f604d",
+          "instruction": "lab06/annotation_guideline.md",
+          "original": "lab04/data/images/COSM002_original.png",
+          "original_sha256": "2d4873574b3928f251d3a18fe674c36c1ce866dd20a92b98abe55f7aba4abf22",
+          "rights_status": "project_generated",
+          "source": "controlled_synthetic"
+        },
+        "reasons": [
+          "label_visibility_not_confirmed"
+        ],
+        "record_id": "PAIR002_01",
+        "release_allowed": false,
+        "review_status": "awaiting_expert",
+        "status": "manual_review"
+      },
+      "elapsed_ms": 5.13
+    },
+    {
+      "case": "Эскалация сомнительной пары",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "event_id": "E13_escalate",
+        "inspection_id": "I_20f7ece54a06191777040357",
+        "actor": "designer_demo",
+        "action": "escalate",
+        "note": "Нужен подходящий кадр и проверка видимости этикетки."
+      },
+      "expected": {
+        "http_status": 200,
+        "status": "pending_review"
+      },
+      "http_status": 200,
+      "output": {
+        "action": "escalate",
+        "actor": "designer_demo",
+        "created_at": "2026-12-01T13:30:55.756693+00:00",
+        "dataset_updated": false,
+        "defect_type": null,
+        "event_id": "E13_escalate",
+        "inspection_id": "I_20f7ece54a06191777040357",
+        "knowledge_version": "1.0",
+        "model_updated": false,
+        "note": "Нужен подходящий кадр и проверка видимости этикетки.",
+        "proposed_label": null,
+        "record_id": "PAIR002_01",
+        "review_status": "awaiting_expert",
+        "status": "pending_review"
+      },
+      "elapsed_ms": 2.223
+    },
+    {
+      "case": "Неверный ввод",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/inspect",
+      "input": {
+        "record_id": "PAIR001_01",
+        "context": {}
+      },
+      "expected": {
+        "http_status": 400,
+        "error": "context_requires_four_booleans"
+      },
+      "http_status": 400,
+      "output": {
+        "error": "context_requires_four_booleans",
+        "human_decision_required": false,
+        "status": "error"
+      },
+      "elapsed_ms": 2.169
+    },
+    {
+      "case": "Неизвестная пара",
+      "profile": "normal",
+      "method": "POST",
+      "path": "/inspect",
+      "input": {
+        "record_id": "PAIR999_99",
+        "context": {
+          "same_product": true,
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true
+        }
+      },
+      "expected": {
+        "http_status": 404,
+        "error": "record_not_found"
+      },
+      "http_status": 404,
+      "output": {
+        "error": "record_not_found",
+        "human_decision_required": false,
+        "status": "error"
+      },
+      "elapsed_ms": 1.374
+    },
+    {
+      "case": "Контролируемый отказ детектора",
+      "profile": "simulated_model_failure",
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "expected": {
+        "http_status": 200,
+        "status": "degraded",
+        "model_available": false
+      },
+      "http_status": 200,
+      "output": {
+        "catalog_pairs": 192,
+        "dataset_version": "1.0",
+        "fallback": "manual_review",
+        "knowledge_version": "1.0",
+        "model_available": false,
+        "simulate_failure": true,
+        "status": "degraded"
+      },
+      "elapsed_ms": 2.242
+    },
+    {
+      "case": "Резервная ручная проверка",
+      "profile": "simulated_model_failure",
+      "method": "POST",
+      "path": "/inspect",
+      "input": {
+        "record_id": "PAIR001_08",
+        "context": {
+          "same_product": true,
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true
+        }
+      },
+      "expected": {
+        "http_status": 200,
+        "status": "fallback",
+        "assessment": "manual_review",
+        "machine_result": null
+      },
+      "http_status": 200,
+      "output": {
+        "applied_rules": [
+          "K1",
+          "K2",
+          "K3",
+          "K4"
+        ],
+        "assessment": "manual_review",
+        "context": {
+          "frontal_view": true,
+          "label_visible": true,
+          "regions_aligned": true,
+          "same_product": true
+        },
+        "dataset_updated": false,
+        "fallback_reason": "model_unavailable",
+        "feedback": null,
+        "human_decision_required": true,
+        "inspection_id": "I_be249f2201dd57ccf39970f5",
+        "knowledge_version": "1.0",
+        "machine_result": null,
+        "model_updated": false,
+        "provenance": {
+          "candidate": "lab04/data/images/PAIR001_08_candidate.png",
+          "candidate_sha256": "589260b726bb8a92d088adfba7a21ee6d5a334c66d66dec08e32b20c026796f7",
+          "instruction": "lab06/annotation_guideline.md",
+          "original": "lab04/data/images/COSM001_original.png",
+          "original_sha256": "032d5dd6ef88482af848987160361f8b2f165ae81aabc3043ba44a8578297f91",
+          "rights_status": "project_generated",
+          "source": "controlled_synthetic"
+        },
+        "reasons": [
+          "model_unavailable"
+        ],
+        "record_id": "PAIR001_08",
+        "release_allowed": false,
+        "review_status": "awaiting_expert",
+        "status": "fallback"
+      },
+      "elapsed_ms": 4.552
+    },
+    {
+      "case": "Сохранение обращения при отказе",
+      "profile": "simulated_model_failure",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "event_id": "E13_fallback",
+        "inspection_id": "I_be249f2201dd57ccf39970f5",
+        "actor": "designer_demo",
+        "action": "escalate",
+        "note": "Детектор недоступен. Исходная пара передана на ручную проверку."
+      },
+      "expected": {
+        "http_status": 200,
+        "status": "pending_review"
+      },
+      "http_status": 200,
+      "output": {
+        "action": "escalate",
+        "actor": "designer_demo",
+        "created_at": "2026-12-01T13:31:05.790098+00:00",
+        "dataset_updated": false,
+        "defect_type": null,
+        "event_id": "E13_fallback",
+        "inspection_id": "I_be249f2201dd57ccf39970f5",
+        "knowledge_version": "1.0",
+        "model_updated": false,
+        "note": "Детектор недоступен. Исходная пара передана на ручную проверку.",
+        "proposed_label": null,
+        "record_id": "PAIR001_08",
+        "review_status": "awaiting_expert",
+        "status": "pending_review"
+      },
+      "elapsed_ms": 2.395
+    },
+    {
+      "case": "Журнал завершённого сценария",
+      "profile": "normal",
+      "method": "GET",
+      "path": "/feedback",
+      "input": null,
+      "expected": {
+        "http_status": 200
+      },
+      "http_status": 200,
+      "output": {
+        "events": [
+          {
+            "action": "accept",
+            "actor": "designer_demo",
+            "created_at": "2026-12-01T13:30:45.720071+00:00",
+            "dataset_updated": false,
+            "defect_type": null,
+            "event_id": "E13_accept",
+            "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f",
+            "knowledge_version": "1.0",
+            "model_updated": false,
+            "note": "Сопоставлены надпись, логотип и форма. Кадр принят в учебном сценарии.",
+            "proposed_label": null,
+            "record_id": "PAIR001_01",
+            "review_status": "designer_accepted",
+            "status": "recorded"
+          },
+          {
+            "action": "correct",
+            "actor": "designer_demo",
+            "created_at": "2026-12-01T13:30:51.740590+00:00",
+            "dataset_updated": false,
+            "defect_type": "none",
+            "event_id": "E13_correct",
+            "inspection_id": "I_418c7bb927053c980bb484ac",
+            "knowledge_version": "1.0",
+            "model_updated": false,
+            "note": "Свет стал темнее. Надпись, логотип и форма сохранены.",
+            "proposed_label": 0,
+            "record_id": "PAIR019_04",
+            "review_status": "awaiting_expert",
+            "status": "pending_review"
+          },
+          {
+            "action": "escalate",
+            "actor": "designer_demo",
+            "created_at": "2026-12-01T13:30:55.756693+00:00",
+            "dataset_updated": false,
+            "defect_type": null,
+            "event_id": "E13_escalate",
+            "inspection_id": "I_20f7ece54a06191777040357",
+            "knowledge_version": "1.0",
+            "model_updated": false,
+            "note": "Нужен подходящий кадр и проверка видимости этикетки.",
+            "proposed_label": null,
+            "record_id": "PAIR002_01",
+            "review_status": "awaiting_expert",
+            "status": "pending_review"
+          },
+          {
+            "action": "escalate",
+            "actor": "designer_demo",
+            "created_at": "2026-12-01T13:31:05.790098+00:00",
+            "dataset_updated": false,
+            "defect_type": null,
+            "event_id": "E13_fallback",
+            "inspection_id": "I_be249f2201dd57ccf39970f5",
+            "knowledge_version": "1.0",
+            "model_updated": false,
+            "note": "Детектор недоступен. Исходная пара передана на ручную проверку.",
+            "proposed_label": null,
+            "record_id": "PAIR001_08",
+            "review_status": "awaiting_expert",
+            "status": "pending_review"
+          }
+        ]
+      },
+      "elapsed_ms": 3.11
+    }
+  ],
+  "checks": {
+    "saved_events": 4,
+    "choice_survives_reopen": true,
+    "protected_files_unchanged": true,
+    "input_sha256": {
+      "lab04/data/manifest.json": "9ba5304fa055fd8547ad309fb0efde1c861b5cdce1de767acef9417f4a7cb661",
+      "lab06/data/prepared.json": "cbefcebcb2d1ce66bee9ce313889e8ccda4ba426e4a568e6c71e0c728f46122d",
+      "lab09/results/decision.json": "aa405a329c03742d4fed5da7f654b5a5e67ca8dc2a7a47cee5eacab201f1fa45",
+      "lab11/config.json": "72cb59c8a5f046e57ca41df6e159396217fcfaf40823341aacc189cf72b7eeba",
+      "lab11/inspect.py": "e1d33cb23c66380776184cc477ae22ae210456080bce074e6b4da619b30a0b3e",
+      "lab12/knowledge.json": "cc3e756c98ba478ec01d209dfd4e8729f79f85c7176a031d3c11616f4389317a",
+      "lab12/config.json": "a12a1539eb08ca49d5d6a17f341bebfc95412bfc88ecd33fd32f8e67b96b47f7",
+      "lab12/service.py": "4b528adb3d183b3c09680248508a413c6ca9df9726e3b16044d8a4d33e06ced0"
+    }
+  }
+}

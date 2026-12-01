@@ -1,0 +1,370 @@
+ЛР 13. Alpha проверки упаковки
+Автоматическая запись реальных HTTP-запросов к localhost.
+Синтетические пары и заранее заданные действия дизайнера.
+Полные ответы сохраняются в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 1: Готовность API
+GET /health
+
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 1: Готовность API
+GET /health
+
+
+HTTP 200, 1.162 ms
+{
+  "status": "ok",
+  "model_available": true,
+  "fallback": null,
+  "simulate_failure": false,
+  "catalog_pairs": 192
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 2: Источник и картинки пары
+GET /pairs/PAIR001_01
+
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 2: Источник и картинки пары
+GET /pairs/PAIR001_01
+
+
+HTTP 200, 1.152 ms
+{
+  "source": "controlled_synthetic",
+  "rights_status": "project_generated",
+  "original_url": "/pairs/PAIR001_01/original",
+  "candidate_url": "/pairs/PAIR001_01/candidate"
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 3: Оценка сохранённой упаковки
+POST /inspect
+{"record_id": "PAIR001_01", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 3: Оценка сохранённой упаковки
+POST /inspect
+{"record_id": "PAIR001_01", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+HTTP 200, 17.119 ms
+{
+  "status": "ok",
+  "assessment": "passed",
+  "review_status": "awaiting_designer",
+  "release_allowed": false,
+  "model_updated": false,
+  "dataset_updated": false,
+  "score": 0.006003681329,
+  "threshold": 0.017705861976,
+  "model_version": "ssim_1.0"
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 4: Дизайнер принимает кадр
+POST /feedback
+{"event_id": "E13_accept", "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f", "actor": "designer_demo",
+"action": "accept", "note": "Сопоставлены надпись, логотип и форма. Кадр принят в учебном сценарии."}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 4: Дизайнер принимает кадр
+POST /feedback
+{"event_id": "E13_accept", "inspection_id": "I_37a73c2dd3fc80cb34b0ab3f", "actor": "designer_demo",
+"action": "accept", "note": "Сопоставлены надпись, логотип и форма. Кадр принят в учебном сценарии."}
+
+HTTP 200, 2.710 ms
+{
+  "status": "recorded",
+  "review_status": "designer_accepted",
+  "event_id": "E13_accept",
+  "model_updated": false,
+  "dataset_updated": false
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 5: Подтверждение сохранения выбора
+GET /inspections/I_37a73c2dd3fc80cb34b0ab3f
+
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 5: Подтверждение сохранения выбора
+GET /inspections/I_37a73c2dd3fc80cb34b0ab3f
+
+
+HTTP 200, 2.216 ms
+{
+  "status": "ok",
+  "assessment": "passed",
+  "review_status": "designer_accepted",
+  "release_allowed": true,
+  "model_updated": false,
+  "dataset_updated": false,
+  "score": 0.006003681329,
+  "threshold": 0.017705861976,
+  "model_version": "ssim_1.0"
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 6: Ложная тревога при затемнении
+POST /inspect
+{"record_id": "PAIR019_04", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 6: Ложная тревога при затемнении
+POST /inspect
+{"record_id": "PAIR019_04", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+HTTP 200, 6.832 ms
+{
+  "status": "ok",
+  "assessment": "suspected_distortion",
+  "review_status": "awaiting_designer",
+  "release_allowed": false,
+  "model_updated": false,
+  "dataset_updated": false,
+  "score": 0.045095841432,
+  "threshold": 0.017705861976,
+  "model_version": "ssim_1.0"
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 7: Исправление отправлено ответственному
+POST /feedback
+{"event_id": "E13_correct", "inspection_id": "I_418c7bb927053c980bb484ac", "actor": "designer_demo",
+"action": "correct", "proposed_label": 0, "defect_type": "none", "note": "Свет стал темнее. Надпись, логотип
+и форма сохранены."}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 7: Исправление отправлено ответственному
+POST /feedback
+{"event_id": "E13_correct", "inspection_id": "I_418c7bb927053c980bb484ac", "actor": "designer_demo",
+"action": "correct", "proposed_label": 0, "defect_type": "none", "note": "Свет стал темнее. Надпись, логотип
+и форма сохранены."}
+
+HTTP 200, 3.083 ms
+{
+  "status": "pending_review",
+  "review_status": "awaiting_expert",
+  "event_id": "E13_correct",
+  "model_updated": false,
+  "dataset_updated": false
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 8: Видимость этикетки не подтверждена
+POST /inspect
+{"record_id": "PAIR002_01", "context": {"same_product": true, "frontal_view": true, "label_visible": false,
+"regions_aligned": true}}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 8: Видимость этикетки не подтверждена
+POST /inspect
+{"record_id": "PAIR002_01", "context": {"same_product": true, "frontal_view": true, "label_visible": false,
+"regions_aligned": true}}
+
+HTTP 200, 5.130 ms
+{
+  "status": "manual_review",
+  "assessment": "manual_review",
+  "review_status": "awaiting_expert",
+  "release_allowed": false,
+  "model_updated": false,
+  "dataset_updated": false,
+  "reasons": [
+    "label_visibility_not_confirmed"
+  ]
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 9: Эскалация сомнительной пары
+POST /feedback
+{"event_id": "E13_escalate", "inspection_id": "I_20f7ece54a06191777040357", "actor": "designer_demo",
+"action": "escalate", "note": "Нужен подходящий кадр и проверка видимости этикетки."}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 9: Эскалация сомнительной пары
+POST /feedback
+{"event_id": "E13_escalate", "inspection_id": "I_20f7ece54a06191777040357", "actor": "designer_demo",
+"action": "escalate", "note": "Нужен подходящий кадр и проверка видимости этикетки."}
+
+HTTP 200, 2.223 ms
+{
+  "status": "pending_review",
+  "review_status": "awaiting_expert",
+  "event_id": "E13_escalate",
+  "model_updated": false,
+  "dataset_updated": false
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 10: Неверный ввод
+POST /inspect
+{"record_id": "PAIR001_01", "context": {}}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 10: Неверный ввод
+POST /inspect
+{"record_id": "PAIR001_01", "context": {}}
+
+HTTP 400, 2.169 ms
+{
+  "status": "error",
+  "error": "context_requires_four_booleans"
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 11: Неизвестная пара
+POST /inspect
+{"record_id": "PAIR999_99", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 11: Неизвестная пара
+POST /inspect
+{"record_id": "PAIR999_99", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+HTTP 404, 1.374 ms
+{
+  "status": "error",
+  "error": "record_not_found"
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 12: Контролируемый отказ детектора
+GET /health
+
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 12: Контролируемый отказ детектора
+GET /health
+
+
+HTTP 200, 2.242 ms
+{
+  "status": "degraded",
+  "model_available": false,
+  "fallback": "manual_review",
+  "simulate_failure": true,
+  "catalog_pairs": 192
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 13: Резервная ручная проверка
+POST /inspect
+{"record_id": "PAIR001_08", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 13: Резервная ручная проверка
+POST /inspect
+{"record_id": "PAIR001_08", "context": {"same_product": true, "frontal_view": true, "label_visible": true,
+"regions_aligned": true}}
+
+HTTP 200, 4.552 ms
+{
+  "status": "fallback",
+  "assessment": "manual_review",
+  "review_status": "awaiting_expert",
+  "release_allowed": false,
+  "fallback_reason": "model_unavailable",
+  "model_updated": false,
+  "dataset_updated": false,
+  "reasons": [
+    "model_unavailable"
+  ]
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 14: Сохранение обращения при отказе
+POST /feedback
+{"event_id": "E13_fallback", "inspection_id": "I_be249f2201dd57ccf39970f5", "actor": "designer_demo",
+"action": "escalate", "note": "Детектор недоступен. Исходная пара передана на ручную проверку."}
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 14: Сохранение обращения при отказе
+POST /feedback
+{"event_id": "E13_fallback", "inspection_id": "I_be249f2201dd57ccf39970f5", "actor": "designer_demo",
+"action": "escalate", "note": "Детектор недоступен. Исходная пара передана на ручную проверку."}
+
+HTTP 200, 2.395 ms
+{
+  "status": "pending_review",
+  "review_status": "awaiting_expert",
+  "event_id": "E13_fallback",
+  "model_updated": false,
+  "dataset_updated": false
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
+
+ЛР 13. Проверка упаковки. Шаг 15: Журнал завершённого сценария
+GET /feedback
+
+
+Ожидание HTTP-ответа...
+
+ЛР 13. Проверка упаковки. Шаг 15: Журнал завершённого сценария
+GET /feedback
+
+
+HTTP 200, 3.110 ms
+{
+  "events": [
+    {
+      "event_id": "E13_accept",
+      "action": "accept",
+      "status": "recorded"
+    },
+    {
+      "event_id": "E13_correct",
+      "action": "correct",
+      "status": "pending_review"
+    },
+    {
+      "event_id": "E13_escalate",
+      "action": "escalate",
+      "status": "pending_review"
+    },
+    {
+      "event_id": "E13_fallback",
+      "action": "escalate",
+      "status": "pending_review"
+    }
+  ]
+}
+
+Показаны выбранные поля. Полный ответ сохранён в walkthrough.json.
